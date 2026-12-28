@@ -44,3 +44,6 @@ next-env.d.ts
 # Local database & environment
 /data/*.json
 /data/*.tmp
+
+# Netlify local state
+/.netlify
