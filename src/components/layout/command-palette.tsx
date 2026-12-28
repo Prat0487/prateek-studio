@@ -93,6 +93,15 @@ export function CommandPalette() {
         run: go("/work"),
       },
       {
+        id: "nav-services",
+        label: "Services & Pricing",
+        subtitle: "Consulting packages, starting rates & scope estimator",
+        group: "Navigate",
+        shortcut: "G S",
+        icon: <Sparkles className="h-4 w-4" />,
+        run: go("/services"),
+      },
+      {
         id: "nav-lab",
         label: "Interactive Playground Lab",
         subtitle: "3D particles, spring physics, contrast & regex tools",

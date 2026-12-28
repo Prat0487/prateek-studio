@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/work",
+    "/services",
     "/playground",
     "/journal",
     "/dashboard",

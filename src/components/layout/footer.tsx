@@ -12,7 +12,8 @@ const FOOTER_LINKS = [
     heading: "Explore",
     links: [
       { label: "Overview", href: "/" },
-      { label: "Selected Work", href: "/work" },
+      { label: "Case Studies", href: "/work" },
+      { label: "Services & Pricing", href: "/services" },
       { label: "Interactive Lab", href: "/playground" },
       { label: "Journal", href: "/journal" },
     ],

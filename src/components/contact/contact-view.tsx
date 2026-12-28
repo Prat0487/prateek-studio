@@ -2,11 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Calendar,
   CheckCircle2,
   ChevronDown,
   Clock,
+  ExternalLink,
   Loader2,
   Mail,
   MapPin,
@@ -23,8 +26,9 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { useApp } from "@/components/providers/app-provider";
 import { cn } from "@/lib/utils";
 
-export function ContactView() {
+function ContactFormInner() {
   const { notify, playTick } = useApp();
+  const searchParams = useSearchParams();
 
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -40,6 +44,36 @@ export function ContactView() {
   const [submitted, setSubmitted] = React.useState<StoredInquiry | null>(null);
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
   const [studioTime, setStudioTime] = React.useState<string>("");
+
+  // Pre-fill form from /services packages, estimator, or case-study CTAs
+  React.useEffect(() => {
+    const qIntent = searchParams.get("intent");
+    const qBudget = searchParams.get("budget");
+    const qTimeline = searchParams.get("timeline");
+    const qService = searchParams.get("service");
+    const qRef = searchParams.get("ref");
+
+    queueMicrotask(() => {
+      if (qIntent && (INQUIRY_INTENTS as readonly string[]).includes(qIntent)) {
+        setIntent(qIntent as (typeof INQUIRY_INTENTS)[number]);
+      }
+      if (qBudget && (INQUIRY_BUDGETS as readonly string[]).includes(qBudget)) {
+        setBudget(qBudget as (typeof INQUIRY_BUDGETS)[number]);
+      }
+      if (qTimeline) {
+        setTimeline(qTimeline);
+      }
+      if (qService || qRef) {
+        setMessage((current) => {
+          if (current.trim().length > 0) return current;
+          if (qService) {
+            return `Interested in: ${qService}.\n\nGoals & context:\n`;
+          }
+          return `I'd like to discuss an engagement similar to the "${qRef}" case study.\n\nGoals & context:\n`;
+        });
+      }
+    });
+  }, [searchParams]);
 
   React.useEffect(() => {
     const update = () => {
@@ -117,9 +151,9 @@ export function ContactView() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <SectionHeader
-        eyebrow="Contact & Inquiries"
-        title="Start a conversation or scope your next build"
-        description="Every submission is validated end-to-end with Zod and immediately persisted to the live /api/contact endpoint so you can inspect it in the Dashboard."
+        eyebrow="Consulting Inquiry"
+        title="Book a discovery call or scope your project"
+        description="Share your goals, timeline, and target budget—or skip the form and grab a 20-minute intro slot directly."
       />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -142,17 +176,16 @@ export function ContactView() {
                   Thanks for reaching out, {submitted.name}
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-                  Your {submitted.intent.toLowerCase()} ({submitted.budget}) has been recorded by{" "}
-                  <code className="font-mono text-xs text-foreground">/api/contact</code>. Typical
-                  response time is within 1 business day.
+                  Your {submitted.intent.toLowerCase()} ({submitted.budget}) has been recorded. You
+                  can expect a candid response with proposed next steps within 1 business day.
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link
-                  href="/dashboard"
+                  href="/services"
                   className="rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background hover:opacity-90"
                 >
-                  View in Dashboard Inbox
+                  Review Packages
                 </Link>
                 <button
                   type="button"
@@ -168,7 +201,7 @@ export function ContactView() {
               {/* Intent selector */}
               <div className="space-y-2.5">
                 <label className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                  What are we exploring?
+                  Engagement Track
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {INQUIRY_INTENTS.map((item) => (
@@ -282,7 +315,7 @@ export function ContactView() {
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share your goals, key interactive features, or links to existing references…"
+                  placeholder="Share your goals, current stack, or links to existing products…"
                   className={cn(
                     "w-full rounded-2xl border bg-background p-4 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none",
                     fieldErrors.message ? "border-rose-500" : "border-line"
@@ -312,7 +345,7 @@ export function ContactView() {
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    Send Inquiry
+                    Submit Consulting Inquiry
                   </>
                 )}
               </button>
@@ -320,11 +353,55 @@ export function ContactView() {
           )}
         </div>
 
-        {/* Side info & FAQ */}
+        {/* Side info: Discovery call + Next steps + Direct details + FAQ */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-3xl border border-line bg-surface p-6 space-y-5">
+          {/* Discovery Call CTA */}
+          <div className="rounded-3xl border border-accent/40 bg-accent/10 p-6 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-accent">
+              <Calendar className="h-4 w-4" />
+              Prefer a live conversation?
+            </div>
+            <h2 className="text-lg font-semibold text-foreground">
+              Book a free 20-min discovery call
+            </h2>
+            <p className="text-xs leading-relaxed text-muted">
+              Walk through your architecture, roadmap, or product goals live. Zero sales pitch—just
+              straightforward technical guidance.
+            </p>
+            <a
+              href={SITE_CONFIG.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background hover:opacity-90"
+            >
+              <span>Schedule Slot</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {/* What happens next */}
+          <div className="rounded-3xl border border-line bg-surface p-6 space-y-4">
+            <h2 className="text-base font-semibold text-foreground">What happens next</h2>
+            <ol className="space-y-3 text-xs text-muted">
+              {[
+                { step: "1", text: "I review your brief and respond within 24 business hours." },
+                { step: "2", text: "We align on goals, constraints, and risks in a 20-min call." },
+                { step: "3", text: "You receive a clear scope, fixed timeline, and transparent quote." },
+              ].map((row) => (
+                <li key={row.step} className="flex items-start gap-3">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-subtle font-mono text-[10px] font-semibold text-accent">
+                    {row.step}
+                  </span>
+                  <span className="pt-0.5 leading-relaxed">{row.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Direct Details */}
+          <div className="rounded-3xl border border-line bg-surface p-6 space-y-4">
             <h2 className="text-base font-semibold text-foreground">Direct Details</h2>
-            <div className="space-y-4 text-sm">
+            <div className="space-y-3.5 text-sm">
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 text-accent" />
                 <div className="flex-1">
@@ -338,7 +415,7 @@ export function ContactView() {
                 <MapPin className="mt-0.5 h-4 w-4 text-accent" />
                 <div>
                   <p className="font-medium text-foreground">{SITE_CONFIG.location}</p>
-                  <p className="text-xs text-muted">Available globally for remote partnerships</p>
+                  <p className="text-xs text-muted">Working async &amp; live with global teams</p>
                 </div>
               </div>
 
@@ -356,16 +433,16 @@ export function ContactView() {
 
           {/* FAQ Accordion */}
           <div className="rounded-3xl border border-line bg-surface p-6">
-            <h2 className="text-base font-semibold text-foreground">Common Questions</h2>
-            <div className="mt-4 divide-y divide-line">
-              {FAQS.map((faq, idx) => {
+            <h2 className="text-base font-semibold text-foreground">Quick FAQ</h2>
+            <div className="mt-3 divide-y divide-line">
+              {FAQS.slice(0, 3).map((faq, idx) => {
                 const open = openFaq === idx;
                 return (
                   <div key={faq.q} className="py-3">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? null : idx)}
-                      className="flex w-full items-center justify-between gap-3 text-left text-sm font-medium text-foreground cursor-pointer"
+                      className="flex w-full items-center justify-between gap-3 text-left text-xs font-medium text-foreground cursor-pointer"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
@@ -395,5 +472,19 @@ export function ContactView() {
         </div>
       </div>
     </div>
+  );
+}
+
+export function ContactView() {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="h-96 animate-pulse rounded-3xl border border-line bg-surface" />
+        </div>
+      }
+    >
+      <ContactFormInner />
+    </React.Suspense>
   );
 }

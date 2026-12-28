@@ -507,6 +507,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const routes: Record<string, string> = {
           h: "/",
           w: "/work",
+          s: "/services",
           p: "/playground",
           j: "/journal",
           d: "/dashboard",

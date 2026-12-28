@@ -24,6 +24,7 @@ import { useApp } from "@/components/providers/app-provider";
 const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/playground", label: "Lab" },
   { href: "/journal", label: "Journal" },
   { href: "/dashboard", label: "Dashboard" },

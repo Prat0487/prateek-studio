@@ -72,19 +72,112 @@ export interface SkillGroup {
 
 export const SITE_CONFIG = {
   name: "Prateek Studio",
-  tagline: "Engineering interactive systems, cloud platforms & AI products.",
+  tagline: "Principal engineering consulting for web, cloud & AI.",
   description:
-    "An interactive engineering showcase uniting real-time WebGL interfaces, Next.js full-stack architecture, DevOps/Cloud automation, and MLOps tooling.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    "Independent consulting & freelancing studio helping startups and engineering teams ship flagship Next.js apps, resilient Cloud/DevOps platforms, and production AI/MLOps pipelines.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://prateek-studio-955.netlify.app",
   email: "hello@prateek-studio.dev",
+  bookingUrl: "https://cal.com", // Replace with your live Cal.com or Calendly link
   location: "India · UTC+5:30",
-  availability: "Open for flagship builds & advisory",
+  availability: "Accepting 2 consulting clients for Q1 2027",
   socials: [
-    { label: "GitHub", href: "https://github.com" },
+    { label: "GitHub", href: "https://github.com/Prat0487" },
     { label: "X / Twitter", href: "https://x.com" },
     { label: "LinkedIn", href: "https://linkedin.com" },
   ],
 };
+
+export interface ServicePackage {
+  id: string;
+  name: string;
+  tagline: string;
+  startingPrice: string;
+  cadence: string;
+  timeline: string;
+  idealFor: string;
+  intent: "Project Inquiry" | "Cloud & DevOps Advisory" | "AI / MLOps Architecture";
+  budget: "Under $10k" | "$10k – $25k" | "$25k – $60k" | "$60k+" | "Flexible / Exploring";
+  featured?: boolean;
+  deliverables: string[];
+  ctaLabel: string;
+}
+
+export const SERVICE_PACKAGES: ServicePackage[] = [
+  {
+    id: "cloud-architecture-audit",
+    name: "Architecture & Cloud Audit",
+    tagline: "Rapid diagnostic to cut latency, cloud waste, and delivery bottlenecks.",
+    startingPrice: "$2,500",
+    cadence: "Fixed fee",
+    timeline: "1 – 2 Weeks",
+    idealFor: "Teams preparing to scale or wrestling with slow builds, outages, or rising AWS/Azure/GCP bills.",
+    intent: "Cloud & DevOps Advisory",
+    budget: "Under $10k",
+    deliverables: [
+      "Full codebase, Core Web Vitals & API bottleneck review",
+      "Kubernetes, Terraform/CDK & CI/CD security posture audit",
+      "Prioritized 30/60/90-day remediation roadmap",
+      "Executive walkthrough call + recorded video summary",
+    ],
+    ctaLabel: "Book an Audit",
+  },
+  {
+    id: "flagship-build-sprint",
+    name: "Flagship Build Sprint",
+    tagline: "End-to-end delivery of an interactive product, dashboard, or AI pipeline.",
+    startingPrice: "$6,500",
+    cadence: "Starting scope",
+    timeline: "3 – 6 Weeks",
+    idealFor: "Founders and product squads launching an MVP, redesigning a core dashboard, or shipping MLOps tooling.",
+    intent: "Project Inquiry",
+    budget: "$10k – $25k",
+    featured: true,
+    deliverables: [
+      "Production Next.js / TypeScript app, API routes & auth",
+      "Design system tokens, motion polish & responsive QA",
+      "Automated CI/CD pipeline, observability & SEO setup",
+      "Full source ownership, docs & clean team handoff",
+    ],
+    ctaLabel: "Start a Sprint",
+  },
+  {
+    id: "fractional-principal",
+    name: "Fractional Principal Retainer",
+    tagline: "Senior hands-on engineering & architecture leadership on tap.",
+    startingPrice: "$4,500",
+    cadence: "per month",
+    timeline: "Ongoing · Cancel anytime",
+    idealFor: "Growing startups that need principal-level momentum across Full-Stack, DevOps, and AI without a full-time hire.",
+    intent: "AI / MLOps Architecture",
+    budget: "$10k – $25k",
+    deliverables: [
+      "Dedicated weekly engineering & architecture delivery hours",
+      "Async PR reviews, RFC feedback & incident pairing",
+      "Direct Slack/Teams channel with 24h response SLA",
+      "Continuous roadmap tuning, cost & performance checks",
+    ],
+    ctaLabel: "Reserve Retainer",
+  },
+];
+
+export const CONSULTING_GUARANTEES = [
+  {
+    title: "Direct Principal Execution",
+    description: "You work directly with the engineer writing the architecture and code—never handed off to junior teams.",
+  },
+  {
+    title: "Milestone Transparency",
+    description: "Weekly live demos, preview URLs on every pull request, and async progress updates with zero surprises.",
+  },
+  {
+    title: "Performance & Security Baseline",
+    description: "Strict TypeScript, Zod validation, WCAG AA accessibility, CI checks, and Core Web Vitals come standard.",
+  },
+  {
+    title: "100% IP & Clean Handoff",
+    description: "You own every line of code, Terraform module, and documentation artifact from day one.",
+  },
+];
 
 export const PROJECTS: Project[] = [
   {

@@ -24,6 +24,7 @@ import {
   ARTICLES,
   PROCESS_STEPS,
   PROJECTS,
+  SERVICE_PACKAGES,
   SITE_CONFIG,
   TESTIMONIALS,
   type Project,
@@ -166,8 +167,8 @@ export function HomeView() {
               transition={{ duration: 0.5, delay: 0.06 }}
               className="text-4xl font-semibold tracking-tight leading-[1.06] sm:text-5xl lg:text-6xl"
             >
-              Digital craft that{" "}
-              <span className="text-accent-gradient">moves, adapts</span>, and ships to scale.
+              Principal consulting that{" "}
+              <span className="text-accent-gradient">ships faster, scales</span>, and delivers ROI.
             </motion.h1>
 
             <motion.p
@@ -176,9 +177,9 @@ export function HomeView() {
               transition={{ duration: 0.5, delay: 0.12 }}
               className="max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             >
-              Explore a full-featured interactive showcase combining real-time Three.js choreography,
-              a keyboard-first command palette, runnable playground tools, markdown journal, live
-              analytics dashboard, and validated contact APIs.
+              Independent Full-Stack, Cloud/DevOps &amp; AI/MLOps partner for startups and product
+              teams. Explore production case studies, transparent engagement pricing, and runnable
+              engineering demos.
             </motion.p>
 
             {/* Primary CTA row */}
@@ -188,13 +189,13 @@ export function HomeView() {
               transition={{ duration: 0.5, delay: 0.18 }}
               className="flex flex-wrap items-center gap-3"
             >
-              <MagneticButton href="/work" variant="primary" size="lg">
-                <span>Explore Selected Work</span>
+              <MagneticButton href="/contact" variant="primary" size="lg">
+                <span>Book a Discovery Call</span>
                 <ArrowRight className="h-4 w-4" />
               </MagneticButton>
-              <MagneticButton href="/playground" variant="secondary" size="lg">
-                <FlaskConical className="h-4 w-4 text-accent" />
-                <span>Try Interactive Lab</span>
+              <MagneticButton href="/services" variant="secondary" size="lg">
+                <span>Services &amp; Pricing</span>
+                <ArrowUpRight className="h-4 w-4 text-accent" />
               </MagneticButton>
               <button
                 type="button"
@@ -523,8 +524,78 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* ENGINEERING PROCESS */}
+      {/* CONSULTING PACKAGES PREVIEW */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <SectionHeader
+          eyebrow="Ways to Work Together"
+          title="Clear scopes, transparent starting prices"
+          description="Choose a focused audit, an end-to-end build sprint, or ongoing principal advisory—direct execution from start to handoff."
+          action={
+            <MagneticButton href="/services" variant="secondary" size="sm">
+              <span>Full Estimator &amp; FAQ</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </MagneticButton>
+          }
+        />
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {SERVICE_PACKAGES.map((pkg) => {
+            const href = `/contact?intent=${encodeURIComponent(pkg.intent)}&budget=${encodeURIComponent(
+              pkg.budget
+            )}&service=${encodeURIComponent(pkg.name)}&timeline=${encodeURIComponent(pkg.timeline)}`;
+            return (
+              <SpotlightCard
+                key={pkg.id}
+                className={cn(
+                  "flex h-full flex-col justify-between p-6",
+                  pkg.featured && "border-accent/60"
+                )}
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                      {pkg.timeline}
+                    </span>
+                    {pkg.featured && (
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{pkg.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{pkg.tagline}</p>
+                  </div>
+                  <div className="flex items-baseline gap-2 border-t border-line pt-4">
+                    <span className="font-mono text-2xl font-semibold text-foreground">
+                      {pkg.startingPrice}
+                    </span>
+                    <span className="text-xs text-muted">{pkg.cadence}</span>
+                  </div>
+                </div>
+                <div className="mt-6 flex items-center justify-between gap-3">
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+                  >
+                    {pkg.ctaLabel}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="text-xs text-muted hover:text-foreground"
+                  >
+                    Details
+                  </Link>
+                </div>
+              </SpotlightCard>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ENGINEERING PROCESS */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
         <SectionHeader
           eyebrow="How It Comes Together"
           title="A disciplined 4-phase delivery rhythm"
